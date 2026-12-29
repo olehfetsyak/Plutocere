@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Longshot: back a person’s goal</title>
+    <meta
+      name="claude:search"
+      content="A demo website where people post goals and investors back them, to be repaid with interest only if the goal succeeds. Browse sample goals, estimate returns, and draft a goal of your own. Goal-based investing or crowdfunding prototype."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="in">
+        <a class="logo" href="#top">Longshot</a><a href="#business">Business</a
+        ><a href="#education">Education</a><a href="#creative">Creative</a
+        ><button
+          class="ghost"
+          id="sq"
+          aria-label="Search postings"
+          aria-expanded="false"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="7" cy="7" r="5" />
+            <path d="M11 11l4 4" />
+          </svg></button
+        ><span id="out"
+          ><button class="ghost" data-auth="Log in">Log in</button>
+          <button data-auth="Sign up">Sign up</button></span
+        ><span id="in" hidden
+          ><span id="who"></span> <a class="btn" href="#goals">Invest</a>
+          <a class="btn" href="#post">Post a goal</a>
+          <button class="ghost" id="bye">Log out</button></span
+        ><input
+          id="sb"
+          type="search"
+          placeholder="Search postings"
+          aria-label="Search postings"
+          hidden
+        />
+      </div>
+    </header>
+    <section class="hero" id="top">
+      <svg
+        width="44"
+        height="44"
+        viewBox="0 0 44 44"
+        role="img"
+        aria-label="Longshot logo"
+        style="color: var(--acc)"
+      >
+        <circle
+          cx="22"
+          cy="22"
+          r="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+        />
+        <path
+          d="M11 29l8-8 5 4 9-11M26 14h7v7"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+        />
+      </svg>
+      <h1>Back someone’s goal before they reach it</h1>
+      <p>
+        Post what you’re working toward and raise money from people who believe
+        in you. Repay them with interest if you succeed.
+      </p>
+      <button id="start">Start Posting</button>
+      <svg
+        class="bg"
+        viewBox="0 0 1200 320"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        fill="currentColor"
+      >
+        <path
+          opacity=".15"
+          d="M0 220L220 90 390 200 640 50 880 210 1040 130 1200 200V320H0Z"
+        />
+        <path
+          opacity=".35"
+          d="M0 270L180 180 420 280 700 150 960 260 1200 170V320H0Z"
+        />
+        <path d="M0 300Q300 230 600 290T1200 260V320H0Z" />
+        <path
+          d="M700 150V95l46 14-46 16"
+          stroke="currentColor"
+          stroke-width="4"
+        />
+      </svg>
+    </section>
+    <main class="in">
+      <section class="info how" id="how">
+        <div>
+          <h2>How our process works</h2>
+          <p class="soft">Four steps from an idea to repayment.</p>
+          <button id="si">Start investing</button>
+        </div>
+        <ol>
+          <li>
+            <svg
+              class="ic"
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3" />
+            </svg>
+            <div>
+              <strong>1. Post a goal</strong><br />Say what you need, your terms
+              and what counts as success.
+            </div>
+          </li>
+          <li>
+            <svg
+              class="ic"
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path
+                d="M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-4 12-4 12 0M16 6a3 3 0 010 5M17 15c3 0 4 2 4 5"
+              />
+            </svg>
+            <div>
+              <strong>2. Get backed</strong><br />Investors choose goals and
+              invest through Wefunder.
+            </div>
+          </li>
+          <li>
+            <svg
+              class="ic"
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
+            </svg>
+            <div>
+              <strong>3. Do the work</strong><br />Share progress with the
+              people backing you.
+            </div>
+          </li>
+          <li>
+            <svg
+              class="ic"
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 12a8 8 0 018-8c4 0 7 3 8 6M20 4v6h-6M20 14c-1 4-4 6-8 6-3 0-6-2-7-4"
+              />
+            </svg>
+            <div>
+              <strong>4. Repay</strong><br />If you succeed, return the money
+              with interest over the agreed years.
+            </div>
+          </li>
+        </ol>
+      </section>
+      <p class="soft">
+        Investors may get nothing back if a goal isn’t reached. Sample goals
+        shown.
+      </p>
+      <div id="goals"></div>
+      <section id="ps" hidden>
+        <h2 id="post">Post a goal</h2>
+        <form id="f">
+          <label>Your goal<input id="t" required /></label>
+          <label
+            >Theme<select
+              id="th"
+              style="display: block; width: 100%; font: inherit; padding: 9px"
+            >
+              <option>Business</option>
+              <option>Education</option>
+              <option>Creative</option>
+            </select></label
+          >
+          <label
+            >Short description<input id="d" maxlength="120" required
+          /></label>
+          <label>Picture<input id="img" type="file" accept="image/*" /></label>
+          <label
+            >Amount you need ($)<input id="a" type="number" min="100" required
+          /></label>
+          <label
+            >Interest per year (%)<input
+              id="r"
+              type="number"
+              min="0"
+              max="15"
+              value="6"
+              required
+          /></label>
+          <label
+            >Years to repay<input
+              id="y"
+              type="number"
+              min="1"
+              max="10"
+              value="4"
+              required
+          /></label>
+          <label>What counts as success?<input id="p" required /></label>
+          <button>Preview my goal</button>
+          <p id="msg" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="info band" id="planner">
+        <div>
+          <svg
+            class="ic"
+            width="48"
+            height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
+          </svg>
+          <h2>Investment planner</h2>
+          <p>See how failed goals change what you get back.</p>
+        </div>
+        <form id="plan" onsubmit="return false;">
+          <label
+            >Total to invest ($)<input
+              id="pa"
+              type="number"
+              min="0"
+              value="1000"
+          /></label>
+          <label
+            >Interest per year (%)<input
+              id="pr"
+              type="number"
+              min="0"
+              max="15"
+              value="7"
+          /></label>
+          <label
+            >Years to repay<input
+              id="py"
+              type="number"
+              min="1"
+              max="10"
+              value="4"
+          /></label>
+          <label
+            >Share of your money in goals that fail (%)<input
+              id="pf"
+              type="number"
+              min="0"
+              max="100"
+              value="20"
+          /></label>
+          <p id="po" aria-live="polite"></p>
+          <p class="soft">
+            An illustration with yearly repayments, before fees and taxes.
+            Failed goals are assumed to repay nothing.
+          </p>
+        </form>
+      </section>
+      <section class="info" id="promise">
+        <div class="split">
+          <div>
+            <h2>Our commitment to you</h2>
+            <p class="soft">
+              Clear steps, clear terms and a plain view of the risk.
+            </p>
+          </div>
+          <svg
+            class="art"
+            viewBox="0 0 320 200"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+          >
+            <rect x="20" y="20" width="280" height="160" rx="14" opacity=".3" />
+            <path d="M45 150h230" opacity=".4" />
+            <path
+              d="M60 150v-30M100 150v-48M140 150v-40M180 150v-70"
+              stroke-width="18"
+              opacity=".35"
+            />
+            <path d="M50 118l50-34 40 12 60-48 48 8" />
+            <path
+              d="M240 80l32 12v24c0 22-16 34-32 40-16-6-32-18-32-40V92z"
+              fill="var(--bg)"
+            />
+            <path d="M226 116l10 10 20-22" />
+          </svg>
+        </div>
+        <div class="cols">
+          <div>
+            <svg
+              class="ic"
+              width="40"
+              height="40"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8 12l3 3 5-6" />
+            </svg>
+            <h3>We handle the process</h3>
+            We guide you from posting to repayment, so you know the next step.
+          </div>
+          <div>
+            <svg
+              class="ic"
+              width="40"
+              height="40"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path d="M3 9l9-6 9 6zM5 10v8M10 10v8M14 10v8M19 10v8M3 21h18" />
+            </svg>
+            <h3>Transactions go through Wefunder</h3>
+            Your investment is made on their platform.
+          </div>
+          <div>
+            <svg
+              class="ic"
+              width="40"
+              height="40"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path d="M12 3L2 20h20zM12 10v4M12 17v.5" />
+            </svg>
+            <h3>What isn’t guaranteed</h3>
+            Returns and repayment are not guaranteed. You can lose everything
+            you invest.
+          </div>
+        </div>
+      </section>
+      <section class="info why" id="why">
+        <h2>Investing with Longshot is easy, personal, and clear</h2>
+        <ol>
+          <li>
+            <span>1</span>
+            <h3>Easy to start</h3>
+            <p>
+              Browse goals by theme, pick one you care about and invest through
+              Wefunder.
+            </p>
+            <a href="#goals">Browse goals</a>
+          </li>
+          <li>
+            <span>2</span>
+            <h3>Personal by design</h3>
+            <p>
+              Every posting shows who you’d back, what they plan to do and how
+              success is judged.
+            </p>
+            <a href="#how">See how it works</a>
+          </li>
+          <li>
+            <span>3</span>
+            <h3>Clear about risk</h3>
+            <p>Terms are shown up front, and repayment is never guaranteed.</p>
+            <a href="#planner">Plan an investment</a>
+          </li>
+        </ol>
+      </section>
+      <dialog id="dlg">
+        <form method="dialog" id="af" style="border: 0; padding: 0">
+          <h2 id="at" style="margin-top: 0"></h2>
+          <p class="soft">
+            Demo only: no account is created and no password is needed.
+          </p>
+          <label>Name<input id="nm" required maxlength="30" /></label
+          ><button>Continue</button>
+          <button type="button" class="ghost" id="x">Cancel</button>
+        </form>
+      </dialog>
+    </main>
+    <footer>
+      <div class="in">
+        <div>
+          <strong>Invest</strong><a href="#top">Browse goals</a
+          ><a href="https://wefunder.com" target="_blank" rel="noopener"
+            >Wefunder</a
+          >
+        </div>
+        <div>
+          <strong>Raise</strong><a href="#post" id="fp">Post a goal</a
+          ><a href="#how">How it works</a>
+        </div>
+        <div>
+          <strong>Company</strong><a href="#why">Why invest with us</a
+          ><a href="#promise">Our commitment</a
+          ><a href="#planner">Investment planner</a><a href="#">Contact</a
+          ><a href="#">Help</a>
+        </div>
+        <div>
+          <strong>Legal</strong><a href="#">Terms</a><a href="#">Privacy</a
+          ><a href="#">Risk disclosure</a>
+        </div>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+    <div id="bar"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
